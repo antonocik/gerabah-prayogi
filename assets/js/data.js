@@ -18,9 +18,10 @@ window.GERABAH = (function () {
       { day: 'Sabtu', time: '08.00 – 14.00' },
       { day: 'Minggu', time: 'Tutup' },
     ],
-    mapUrl:
-      'https://www.google.com/maps/search/?api=1&query=' +
-      encodeURIComponent('Wanogara Kulon, Rembang, Purbalingga'),
+    // Pin from the studio's Google Maps listing, checked 15 Dec 2026.
+    coords: { lat: -7.3342443, lng: 109.4851912 },
+    mapUrl: 'https://www.google.com/maps/search/?api=1&query=-7.3342443,109.4851912',
+    mapEmbed: 'https://maps.google.com/maps?q=-7.3342443,109.4851912&z=17&hl=id&output=embed',
   };
 
   const categories = [

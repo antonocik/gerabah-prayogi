@@ -16,6 +16,11 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
+  function latLng() {
+    const deg = (v, suffix) => `${Math.abs(v).toFixed(4).replace('.', ',')}° ${suffix}`;
+    return `${deg(S.coords.lat, 'LS')} ${deg(S.coords.lng, 'BT')}`;
+  }
+
   /* ---------------------------------------------------------------- order -- */
   const STORE_KEY = 'gerabah.order.v1';
   let order = loadOrder();
@@ -575,6 +580,27 @@
       <div class="shell">
         <div class="section-head">
           <div class="section-head__text">
+            <p class="kicker">Lokasi</p>
+            <h2 class="h2">Cara ke studio</h2>
+          </div>
+          <a class="link-arrow" href="${S.mapUrl}" target="_blank" rel="noopener">
+            Buka di Google Maps <span aria-hidden="true">→</span>
+          </a>
+        </div>
+        <div class="map">
+          <button class="map__veil" type="button" data-map>
+            ${icon('pin')}
+            <span class="map__title">Tampilkan peta</span>
+            <span class="map__meta">${latLng()} · memuat peta dari Google</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="shell">
+        <div class="section-head">
+          <div class="section-head__text">
             <p class="kicker">Pertanyaan</p>
             <h2 class="h2">Yang sering ditanyakan</h2>
           </div>
@@ -769,6 +795,18 @@
 
   /* --------------------------------------------------------- interactions -- */
   document.addEventListener('click', (e) => {
+    const mapBtn = e.target.closest('[data-map]');
+    if (mapBtn) {
+      const frame = document.createElement('iframe');
+      frame.src = S.mapEmbed;
+      frame.title = `Peta lokasi ${S.name}`;
+      frame.loading = 'lazy';
+      frame.referrerPolicy = 'no-referrer-when-downgrade';
+      frame.setAttribute('allowfullscreen', '');
+      mapBtn.replaceWith(frame);
+      return;
+    }
+
     const addBtn = e.target.closest('[data-add]');
     if (addBtn) {
       e.preventDefault();

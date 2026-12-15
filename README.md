@@ -107,17 +107,37 @@ Pesanan yang tersimpan di satu perangkat tidak otomatis muncul di perangkat
 lain — pengunjung yang ingin melanjutkan di perangkat berbeda perlu memesan
 ulang lewat WhatsApp.
 
+## Peta lokasi
+
+Titik pin diambil dari daftar Google Maps studio
+(*Gerabah sambirata Prayogi*), dicatat 15 Desember 2026:
+`-7,3342 LS · 109,4852 BT` → `assets/js/data.js` (`studio.coords`). Angka ini
+juga dipakai di JSON-LD (`geo` dan `hasMap`).
+
+Peta **tidak** dimuat saat halaman dibuka. Yang tampil lebih dulu adalah panel
+CSS bergaya peta lama; iframe Google baru disisipkan setelah pengunjung menekan
+"Tampilkan peta". Dengan begitu tidak ada skrip Google yang jalan dan tidak ada
+cookie pihak ketiga bagi orang yang cuma mau lihat jam buka. Tombol "Buka di
+Google Maps" tetap berfungsi tanpa JavaScript dan tanpa iframe.
+
+Layanan peta berarti permintaan ke Google. Kalau situs harus bisa dipakai
+offline, hapus blok `.map` di `viewVisit()`; alamat dan tautannya tetap ada.
+
 ## Yang masih perlu dipastikan
 
 Isi berikut adalah contoh dan harus dikonfirmasi ke studio sebelum situs ini
-dipakai: harga, ukuran, dan volume tiap produk; jam buka; alamat email; tautan
-peta; serta domain di `<link rel="canonical">` dan `og:url` (masih memakai
-`gerabahprayogi.id`). Semuanya ada di `assets/js/data.js` (blok `studio` dan `products`).
+dipakai: harga, ukuran, dan volume tiap produk; jam buka; alamat email; serta
+domain di `<link rel="canonical">` dan `og:url` (masih memakai
+`gerabahprayogi.id`). Semuanya ada di `assets/js/data.js` (blok `studio` dan
+`products`).
 
 Alamat yang dipakai di seluruh halaman adalah **Desa Wanogara Kulon, Kec.
-Rembang**, mengikuti footer versi lama. Halaman kontak versi lama menyebut
-**Desa Sambirata, Kec. Cilongok** — dua alamat yang berbeda, jadi salah satunya
-perlu dipastikan.
+Rembang**. Halaman kontak versi lama menyebut **Desa Sambirata, Kec.
+Cilongok**. Daftar Google Maps memberi petunjuk: namanya *Gerabah sambirata
+Prayogi*, pinnya di Wanogara Kulon, dan ada penanda *Gerabah Bu Sining
+Sambirata* persis di sebelahnya — jadi Sambirata kemungkinan nama dukuh di dalam
+Wanogara Kulon, bukan desa lain di Cilongok. Belum saya masukkan ke teks alamat
+karena perlu dipastikan pemiliknya.
 
 ## Catatan teknis
 

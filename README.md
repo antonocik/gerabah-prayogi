@@ -1,23 +1,107 @@
 # Gerabah Prayogi
 
-Website for **Gerabah Prayogi**, a clay-craft (gerabah) studio in Purbalingga,
-Central Java. Traditional pottery, presented without the usual template look.
+Situs statis untuk **Gerabah Prayogi**, studio gerabah di Desa Wanogara Kulon,
+Kec. Rembang, Purbalingga. Satu halaman aplikasi tanpa build step dan tanpa
+dependensi eksternal — CSS dan JavaScript ditulis tangan, ilustrasi produk
+digambar sebagai SVG.
 
-## Sections
-
-- Studio story and the people behind the wheel
-- Product collection
-- Ordering and contact
-
-## Running it
-
-No build step. Open `index.html`, or:
+## Menjalankan
 
 ```bash
 python3 -m http.server 8000
 ```
 
-## Notes
+Buka <http://localhost:8000>. Semua rute memakai hash (`#/koleksi`), jadi
+`index.html` bisa dibuka langsung dari berkas maupun di-hosting statis apa pun
+(GitHub Pages, Netlify, Nginx).
 
-Photos come from Unsplash, so the page needs a network connection. Swap them for
-real studio photos before this goes in front of customers.
+## Struktur
+
+```
+index.html            kerangka halaman, metadata SEO, sprite ikon SVG
+assets/css/styles.css sistem desain: token warna, tipografi, komponen, responsif
+assets/js/data.js     katalog produk
+assets/js/vessels.js  renderer SVG parametrik untuk bentuk gerabah
+assets/js/app.js      router, katalog, pencarian, daftar pesanan, checkout WhatsApp
+```
+
+## Rute
+
+| Rute | Isi |
+| --- | --- |
+| `#/` | Beranda: hero, pilihan studio, empat langkah proses, cuplikan cerita, alamat |
+| `#/koleksi` | Katalog dengan filter kategori dan urutan harga |
+| `#/koleksi?kategori=wadah-air` | Katalog terfilter (bisa dibagikan) |
+| `#/produk/<slug>` | Detail produk: ukuran, bahan, catatan, produk sekategori |
+| `#/cerita` | Cerita studio dan proses pembakaran |
+| `#/kunjungi` | Alamat, jam buka, dan formulir pesanan |
+| `#/pesanan` | Daftar pesanan tersimpan |
+
+## Mengubah katalog
+
+Semua produk ada di `assets/js/data.js`. Satu entri:
+
+```js
+{
+  slug: 'kendi-tradisional',      // dipakai di URL, harus unik
+  name: 'Kendi Tradisional',
+  category: 'wadah-air',          // wadah-air | meja-makan | vas-tanaman | dapur
+  price: 145000,
+  shape: 'kendi',                 // guci | kendi | teko | poci | mangkuk | piring
+                                  // cangkir | vas | pasu | celengan | cobek | kuali
+  tone: 'clay',                   // clay | ochre | buff | ash | sage | dark
+  badge: 'Favorit',               // opsional: Favorit | Baru | Terbatas
+  size: 'Ø 22 cm · tinggi 34 cm',
+  volume: '2,5 liter',
+}
+```
+
+Menambah entri baru langsung menambah kartu di katalog, halaman detail, hasil
+pencarian, dan daftar produk sekategori — tidak ada tempat lain yang perlu
+disunting.
+
+## Ilustrasi produk
+
+Foto stok untuk gerabah Purbalingga tidak ada yang cocok, dan gambar dari
+Unsplash pada versi sebelumnya banyak yang mati atau salah subjek. Karena itu
+setiap produk digambar ulang secara parametrik di `assets/js/vessels.js`: satu
+bentuk (`profile`) dirender dengan gradasi, bayangan, dan pilihan warna tanah
+liat. Hasilnya ringan (beberapa KB per halaman, bukan per gambar), tajam di
+layar retina, dan tetap konsisten saat produk ditambah.
+
+Bila nanti tersedia foto asli, ganti blok `data-vessel` pada kartu dan
+`detail__art` pada halaman produk dengan elemen `<img>`; sisa tata letaknya
+tidak perlu diubah.
+
+## Alur pesanan
+
+Tidak ada server dan tidak ada data pribadi yang dikirim. Daftar pesanan
+disimpan di `localStorage` (`gerabah.order.v1`), lalu checkout menyusun pesan
+WhatsApp berisi barang, jumlah, harga satuan, dan total. Formulir di halaman
+Kunjungi memvalidasi nama, nomor WhatsApp, dan produk sebelum membuka WhatsApp.
+
+Pesanan yang tersimpan di satu perangkat tidak otomatis muncul di perangkat
+lain — pengunjung yang ingin melanjutkan di perangkat berbeda perlu memesan
+ulang lewat WhatsApp.
+
+## Yang masih perlu dipastikan
+
+Isi berikut adalah contoh dan harus dikonfirmasi ke studio sebelum situs ini
+dipakai: harga, ukuran, dan volume tiap produk; jam buka; alamat email; tautan
+peta; serta domain di `<link rel="canonical">` dan `og:url` (masih memakai
+`gerabahprayogi.id`). Semuanya ada di `assets/js/data.js` (blok `studio` dan `products`).
+
+Alamat yang dipakai di seluruh halaman adalah **Desa Wanogara Kulon, Kec.
+Rembang**, mengikuti footer versi lama. Halaman kontak versi lama menyebut
+**Desa Sambirata, Kec. Cilongok** — dua alamat yang berbeda, jadi salah satunya
+perlu dipastikan.
+
+## Catatan teknis
+
+- Tanpa CDN, tanpa font ikon, tanpa framework. Ikon adalah sprite SVG inline.
+- Font: Fraunces dan Instrument Sans, dimuat dari Google Fonts. Bila ingin sepenuhnya
+  offline, unduh kedua font dan ganti `<link>` di `index.html`.
+- Kontras teks memenuhi WCAG AA pada pasangan warna utama.
+- Mendukung `prefers-reduced-motion`, navigasi keyboard, `Esc` untuk menutup
+  dialog, dan `aria-live` untuk perubahan jumlah pesanan.
+- `noscript` menampilkan nomor WhatsApp bagi pengunjung tanpa JavaScript.

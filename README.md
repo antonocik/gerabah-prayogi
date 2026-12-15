@@ -64,14 +64,29 @@ disunting.
 
 Foto stok untuk gerabah Purbalingga tidak ada yang cocok, dan gambar dari
 Unsplash pada versi sebelumnya banyak yang mati atau salah subjek. Karena itu
-setiap produk digambar ulang secara parametrik di `assets/js/vessels.js`: satu
-bentuk (`profile`) dirender dengan gradasi, bayangan, dan pilihan warna tanah
-liat. Hasilnya ringan (beberapa KB per halaman, bukan per gambar), tajam di
-layar retina, dan tetap konsisten saat produk ditambah.
+setiap produk dirender dari kode di `assets/js/vessels.js`, bukan ditempel
+sebagai foto.
 
-Bila nanti tersedia foto asli, ganti blok `data-vessel` pada kartu dan
-`detail__art` pada halaman produk dengan elemen `<img>`; sisa tata letaknya
-tidak perlu diubah.
+Setiap bentuk punya satu definisi `profile` (jari-jari terhadap tinggi). Dari
+situ renderer:
+
+- menyampel profil dengan interpolasi Catmull-Rom, plus sedikit goyangan halus
+  supaya dindingnya tidak terlihat seperti hasil mesin;
+- membagi badan jadi 30 pita. Tiap pita punya normal sendiri dari jari-jari dan
+  kemiringan lokal, lalu diwarnai dengan Lambert + specular satin. Karena itu
+  highlight ikut berbelok mengikuti bentuk — leher kendi dan perut guci
+  mendapat jatuh cahaya yang berbeda, seperti benda asli;
+- menambahkan tekstur pasir lewat `feTurbulence`, bayangan kontak yang condong
+  ke kanan (cahaya dari kiri atas), pantulan hangat dari permukaan, dan
+  gradasi dasar supaya benda terasa duduk di meja.
+
+Hasilnya beberapa KB per produk, tajam di layar retina, dan tetap konsisten saat
+katalog bertambah. Biayanya: 12 produk ≈ 340 KB DOM dan ~130 ms per render di
+mesin ini.
+
+Ini render, bukan foto. Kalau nanti tersedia foto asli, ganti blok
+`data-vessel` pada kartu dan `detail__art` pada halaman produk dengan elemen
+`<img>`; sisa tata letaknya tidak perlu diubah.
 
 ## Alur pesanan
 

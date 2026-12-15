@@ -28,6 +28,7 @@ window.LEAVES = (function () {
   let onScreen = true;
   let observer = null;
   let watcher = null;
+  let density = 1;
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (a, b) => a + Math.random() * (b - a);
@@ -144,13 +145,13 @@ window.LEAVES = (function () {
   /* ---------- simulation ---------- */
 
   function spawn(l, fresh) {
-    l.depth = rand(0.55, 1);
-    l.len = rand(30, 52) * l.depth;
+    l.depth = rand(0.5, 1.15);
+    l.len = rand(34, 62) * l.depth;
     l.wid = l.len * rand(0.21, 0.31);
     l.bend = l.len * rand(-0.09, 0.09);
     l.x = rand(-20, w + 20);
     l.y = fresh ? rand(-h * 0.4, h) : rand(-h * 0.4, -l.len);
-    l.fall = rand(9, 20) * l.depth;
+    l.fall = rand(13, 28) * l.depth;
     l.swayAmp = rand(10, 28);
     l.swayFreq = rand(0.25, 0.7);
     l.phase = rand(0, Math.PI * 2);
@@ -158,7 +159,7 @@ window.LEAVES = (function () {
     l.spin = rand(-0.4, 0.4);
     l.flip = rand(0, Math.PI * 2);
     l.flipSpeed = rand(0.35, 1.1);
-    l.alpha = rand(0.5, 0.88) * (0.65 + l.depth * 0.35);
+    l.alpha = rand(0.52, 0.92) * (0.62 + l.depth * 0.38);
     const tone = TONES[(Math.random() * TONES.length) | 0];
     l.tone = tone[0];
     l.dark = tone[1];
@@ -167,7 +168,13 @@ window.LEAVES = (function () {
   }
 
   function build() {
-    const count = Math.min(18, Math.max(6, Math.round(w / 100)));
+    /* a still frame needs more leaves than a moving one to register at all,
+       and a short band at the top of an inner page needs fewer than the hero */
+    const perBand = parseFloat(canvas && canvas.dataset.leavesDensity) || 1;
+    /* a phone shows a narrow but very tall hero, so height counts too */
+    const vertical = Math.min(1.7, Math.max(1, h / 700));
+    const base = Math.min(26, Math.max(9, Math.round((w / 72) * perBand * vertical)));
+    const count = Math.round(base * density);
     leaves = [];
     for (let i = 0; i < count; i += 1) leaves.push(spawn({}, true));
   }
@@ -175,6 +182,8 @@ window.LEAVES = (function () {
   function resize() {
     if (!canvas) return;
     const box = canvas.getBoundingClientRect();
+    const prevW = w;
+    const prevH = h;
     w = box.width;
     h = box.height;
     if (!w || !h) return;
@@ -190,7 +199,10 @@ window.LEAVES = (function () {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    if (!leaves.length) build();
+    /* the hero grows once the web font and the vessels settle, so leaves placed
+       against the first, cramped box have to be dealt again */
+    const grew = Math.abs(h - prevH) > prevH * 0.15 || Math.abs(w - prevW) > prevW * 0.15;
+    if (!leaves.length || grew) build();
     if (!running) still();
   }
 
@@ -251,30 +263,29 @@ window.LEAVES = (function () {
       teardown();
       return;
     }
-    if (el === canvas) {
-      resize();
-      return;
+    const same = el === canvas;
+    if (same) pause();
+    else {
+      teardown();
+      canvas = el;
+      ctx = canvas.getContext('2d');
+      if (!ctx) return;
     }
 
-    teardown();
-    canvas = el;
-    ctx = canvas.getContext('2d');
-    if (!ctx) return;
-
+    density = reduceMotion.matches ? 1.5 : 1;
     leaves = [];
     resize();
 
-    if (reduceMotion.matches) {
-      still();
-      return;
+    /* observed in every mode: the hero changes height as fonts and vessels
+       settle, and a still frame has to be re-dealt at the final size */
+    if (!observer && 'ResizeObserver' in window) {
+      observer = new ResizeObserver(() => resize());
+      observer.observe(canvas);
     }
 
-    if ('ResizeObserver' in window) {
-      observer = new ResizeObserver(() => {
-        resize();
-        if (!running) still();
-      });
-      observer.observe(canvas);
+    if (reduceMotion.matches) {
+      if (!running) still();
+      return;
     }
 
     if ('IntersectionObserver' in window) {
@@ -319,15 +330,14 @@ window.LEAVES = (function () {
     resize();
   });
 
-  reduceMotion.addEventListener('change', () => {
+  function onMotionChange() {
     if (!canvas) return;
-    if (reduceMotion.matches) {
-      pause();
-      still();
-    } else {
-      play();
-    }
-  });
+    const host = canvas.parentNode;
+    if (host) mount(host);
+  }
+
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', onMotionChange);
+  else if (reduceMotion.addListener) reduceMotion.addListener(onMotionChange);
 
   return { mount, teardown };
 })();

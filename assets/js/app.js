@@ -725,6 +725,19 @@
     document.title = title;
 
     VESSEL.mount(view);
+
+    /* every route gets a leaf band at the top of its first section, so the
+       effect is not limited to the front page */
+    const lead = view.querySelector('section');
+    if (lead && !lead.querySelector('[data-leaves]')) {
+      const layer = document.createElement('canvas');
+      layer.className = 'leaves';
+      layer.setAttribute('data-leaves', '');
+      layer.setAttribute('data-leaves-density', '0.55');
+      layer.setAttribute('aria-hidden', 'true');
+      lead.insertBefore(layer, lead.firstChild);
+      lead.classList.add('has-leaves');
+    }
     if (window.LEAVES) LEAVES.mount(view);
     observeReveals();
     paintNav(route);

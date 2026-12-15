@@ -153,6 +153,7 @@
 
     return `
     <section class="hero">
+      <canvas class="leaves" data-leaves aria-hidden="true"></canvas>
       <div class="shell">
         <div class="hero__grid">
           <div class="hero__copy">
@@ -724,6 +725,7 @@
     document.title = title;
 
     VESSEL.mount(view);
+    if (window.LEAVES) LEAVES.mount(view);
     observeReveals();
     paintNav(route);
     paintOrderBadge();

@@ -143,6 +143,26 @@ Sambirata* persis di sebelahnya — jadi Sambirata kemungkinan nama dukuh di dal
 Wanogara Kulon, bukan desa lain di Cilongok. Belum saya masukkan ke teks alamat
 karena perlu dipastikan pemiliknya.
 
+## Daun kering di hero
+
+Halaman depan punya lapisan daun kering yang jatuh pelan dan terbawa angin.
+Semua digambar dengan Canvas 2D di `assets/js/leaves.js`; tidak ada gambar atau
+pustaka tambahan.
+
+- Tiap daun punya panjang, lebar, lengkung, warna, dan kedalaman sendiri. Bentuknya
+  disampel dari satu fungsi lebar, jadi ujungnya runcing seperti daun asli, dan
+  lipatannya diberi sisi gelap supaya tidak terbaca sebagai kelopak pipih.
+- Angin pelan-pelan berubah arah (`sin` dari dua frekuensi), jadi jalurnya tidak
+  pernah persis sama dua kali.
+- Jumlah daun mengikuti lebar layar: 6 di ponsel, sampai 18 di layar besar.
+- Animasi berhenti saat hero keluar layar, saat tab disembunyikan, dan tidak
+  pernah jalan kalau `prefers-reduced-motion` aktif — di mode itu yang tampil
+  hanya satu bingkai diam.
+- Lapisan ini mulai dari bawah header, jadi tidak ada daun yang menyeberangi
+  label navigasi.
+- Kalau mau dihilangkan: hapus `<canvas data-leaves>` di `viewHome()`; sisanya
+  tidak menyentuh apa pun.
+
 ## Catatan teknis
 
 - Tanpa CDN, tanpa font ikon, tanpa framework. Ikon adalah sprite SVG inline.

@@ -126,10 +126,14 @@ offline, hapus blok `.map` di `viewVisit()`; alamat dan tautannya tetap ada.
 ## Yang masih perlu dipastikan
 
 Isi berikut adalah contoh dan harus dikonfirmasi ke studio sebelum situs ini
-dipakai: harga, ukuran, dan volume tiap produk; jam buka; alamat email; serta
-domain di `<link rel="canonical">` dan `og:url` (masih memakai
-`gerabahprayogi.id`). Semuanya ada di `assets/js/data.js` (blok `studio` dan
-`products`).
+dipakai: harga, ukuran, dan volume tiap produk; jam buka; alamat email.
+Semuanya ada di `assets/js/data.js` (blok `studio` dan `products`).
+
+Alamat situs di `<link rel="canonical">`, `og:url`, dan `url` pada JSON-LD saat
+ini menunjuk ke GitHub Pages: `https://antonocik.github.io/gerabah-prayogi/`.
+Kalau nanti studio punya domain sendiri, ganti ketiganya — kalau tidak, Google
+disuruh mengindeks alamat yang belum tentu ada. Semua aset memakai jalur relatif,
+jadi situs jalan di subfolder Pages tanpa diubah.
 
 Alamat yang dipakai di seluruh halaman adalah **Desa Wanogara Kulon, Kec.
 Rembang**. Halaman kontak versi lama menyebut **Desa Sambirata, Kec.

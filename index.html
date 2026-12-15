@@ -1,301 +1,210 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gerabah Prayogi | Kerajinan Tanah Liat Purbalingga</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap');
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gerabah Prayogi — Gerabah Wanogara Kulon, Purbalingga</title>
+  <meta name="description" content="Studio gerabah di Wanogara Kulon, Purbalingga. Kendi, poci, mangkuk, dan vas dari lempung lokal, dibentuk di roda putar dan dibakar dengan kayu. Bisa pesan ukuran khusus.">
+  <meta name="theme-color" content="#f4ede2">
+  <link rel="canonical" href="https://antonocik.github.io/gerabah-prayogi/">
 
-        :root {
-            --ios-bg: #fdfdfc;
-            --clay-primary: #7c4422;
-            --clay-muted: #a67c52;
-            --clay-dark: #1a1614;
-            --safe-area-bottom: env(safe-area-inset-bottom);
-        }
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://antonocik.github.io/gerabah-prayogi/">
+  <meta property="og:site_name" content="Gerabah Prayogi">
+  <meta property="og:title" content="Gerabah Prayogi — Tanah yang jadi wadah">
+  <meta property="og:description" content="Gerabah bakaran kayu dari Wanogara Kulon, Purbalingga. Dibentuk di roda putar, tanpa cetakan, tanpa glasir timbal.">
+  <meta property="og:locale" content="id_ID">
+  <meta name="twitter:card" content="summary_large_image">
 
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--ios-bg);
-            color: var(--clay-dark);
-            -webkit-tap-highlight-color: transparent;
-            overflow-x: hidden;
-        }
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%23211a14'/%3E%3Cpath d='M16 7c-1.6 0-2.6.9-2.6 2 0 .9.6 1.5 1.3 1.9C11.3 12 9 15 9 18.3 9 23 13 26 16 28c3-2 7-5 7-9.7 0-3.3-2.3-6.3-5.7-7.4.7-.4 1.3-1 1.3-1.9C18.6 7.9 17.6 7 16 7Z' fill='%23f4ede2'/%3E%3C/svg%3E">
 
-        .serif { font-family: 'Cormorant Garamond', serif; }
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
 
-        .page {
-            display: none;
-            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .page.active { display: block; }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .app-header {
-            background: rgba(253, 253, 252, 0.8);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            z-index: 100;
-            border-bottom: 1px solid rgba(26, 22, 20, 0.04);
-        }
-
-        .bottom-nav {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            padding-bottom: calc(0.8rem + var(--safe-area-bottom));
-            border-top: 1px solid rgba(0,0,0,0.03);
-        }
-
-        .artisan-card {
-            background: #ffffff;
-            border-radius: 24px;
-            overflow: hidden;
-            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        .img-zoom {
-            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .group:hover .img-zoom {
-            transform: scale(1.08);
-        }
-        
-        .hero-gradient {
-            background: linear-gradient(to top, rgba(26, 22, 20, 0.9) 0%, rgba(26, 22, 20, 0.2) 60%, transparent 100%);
-        }
-
-        .nav-link-desktop.active {
-            color: var(--clay-primary);
-        }
-    </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Gerabah Prayogi",
+    "url": "https://antonocik.github.io/gerabah-prayogi/",
+    "description": "Studio gerabah di Wanogara Kulon, Purbalingga. Kendi, poci, mangkuk, dan vas dari lempung lokal yang dibentuk di roda putar dan dibakar dengan kayu.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Desa Wanogara Kulon, Kec. Rembang",
+      "addressLocality": "Purbalingga",
+      "addressRegion": "Jawa Tengah",
+      "addressCountry": "ID"
+    },
+    "telephone": "+6281277221984",
+    "geo": { "@type": "GeoCoordinates", "latitude": -7.3342443, "longitude": 109.4851912 },
+    "hasMap": "https://www.google.com/maps/search/?api=1&query=-7.3342443,109.4851912",
+    "priceRange": "Rp 65.000 – Rp 420.000",
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "16:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "14:00" }
+    ]
+  }
+  </script>
 </head>
-<body class="pb-24 md:pb-0">
+<body>
+  <a class="skip-link" href="#view">Lewati ke konten utama</a>
 
-    <header class="app-header fixed top-0 w-full px-8 py-6">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center space-x-3 cursor-pointer group" onclick="showPage('home')">
-                <div class="w-10 h-10 bg-[#1a1614] rounded-full flex items-center justify-center text-white shadow-lg">
-                    <i class="fa-solid fa-leaf text-sm"></i>
-                </div>
-                <div>
-                    <h1 class="font-bold text-xl tracking-tighter leading-none">PRAYOGI</h1>
-                    <span class="text-[7px] tracking-[0.5em] font-bold text-orange-900 uppercase">Gerabah Sambirata</span>
-                </div>
-            </div>
+  <!-- icon sprite -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3c-1.4 0-2.3.8-2.3 1.8 0 .8.5 1.4 1.2 1.7C7.6 7.6 5.5 10.3 5.5 13.4c0 4.2 3.7 6.9 6.5 8.6 2.8-1.7 6.5-4.4 6.5-8.6 0-3.1-2.1-5.8-5.4-6.9.7-.3 1.2-.9 1.2-1.7C14.3 3.8 13.4 3 12 3Z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.3-4.3"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.1 12H7.1L6 8Z"/><path d="M9.4 8V6.6a2.6 2.6 0 0 1 5.2 0V8"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3.5 7h17M3.5 12h17M3.5 17h17"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5.5v13M5.5 12h13"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 12h13"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="m13 6 6 6-6 6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.6a8.4 8.4 0 0 1-12.5 7.3L3.5 20.5l1.6-4.6a8.4 8.4 0 1 1 15.4-4.3Z"/><path d="M9 8.2c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.4l.8 1.8c.1.2 0 .4-.1.6l-.5.5c-.2.2-.2.4-.1.6.3.6.9 1.3 1.6 1.7.3.2.6.3.8.1l.5-.5c.2-.2.4-.2.6-.1l1.7.8c.2.1.4.2.4.5 0 .4-.2 1.2-.8 1.7-.5.4-1.2.6-2.1.4-1.7-.5-3.9-2.1-4.9-4.1-.5-1-.5-1.9-.1-2.5Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.8 7 8.2 6 8.2-6"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 10h3.6l3.4 3.3V16h-7z"/><circle cx="6.2" cy="18" r="1.7"/><circle cx="17" cy="18" r="1.7"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.4v5.1c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6.4z"/><path d="m9 11.8 2.2 2.2 3.8-4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14 1 9-4 15-11 15H5Z"/><path d="M5 19c3-4 7-7 12-9"/></symbol>
+  </svg>
 
-            <nav class="hidden md:flex items-center space-x-12">
-                <button onclick="showPage('home')" class="nav-link-desktop text-[10px] font-bold uppercase active" data-page="home">Beranda</button>
-                <button onclick="showPage('catalog')" class="nav-link-desktop text-[10px] font-bold uppercase" data-page="catalog">Koleksi</button>
-                <button onclick="showPage('story')" class="nav-link-desktop text-[10px] font-bold uppercase" data-page="story">Cerita</button>
-                <button onclick="showPage('contact')" class="nav-link-desktop text-[10px] font-bold uppercase" data-page="contact">Kontak</button>
-            </nav>
+  <header class="header" id="header" data-scrolled="false">
+    <div class="header__inner">
+      <a class="brand" href="#/" aria-label="Gerabah Prayogi, ke beranda">
+        <span class="brand__mark"><svg aria-hidden="true"><use href="#i-mark"/></svg></span>
+        <span>
+          <span class="brand__name">Gerabah Prayogi</span>
+          <span class="brand__sub">Wanogara Kulon</span>
+        </span>
+      </a>
 
-            <div class="flex items-center space-x-5">
-                <button class="text-gray-400 hover:text-black transition"><i class="fa-solid fa-magnifying-glass text-sm"></i></button>
-                <button class="relative text-gray-400 hover:text-black transition">
-                    <i class="fa-solid fa-bag-shopping text-sm"></i>
-                    <span class="absolute -top-2 -right-2 bg-orange-900 text-[8px] text-white w-4 h-4 rounded-full flex items-center justify-center">0</span>
-                </button>
-            </div>
-        </div>
-    </header>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a class="nav__link" href="#/" data-nav="home">Beranda</a>
+        <a class="nav__link" href="#/koleksi" data-nav="koleksi">Koleksi</a>
+        <a class="nav__link" href="#/cerita" data-nav="cerita">Cerita</a>
+        <a class="nav__link" href="#/kunjungi" data-nav="kunjungi">Kunjungi</a>
+      </nav>
 
-    <!-- Halaman: BERANDA -->
-    <main id="home-page" class="page active mt-24 md:mt-32">
-        <section class="max-w-7xl mx-auto px-6">
-            <div class="relative h-[75vh] md:h-[80vh] rounded-[48px] overflow-hidden group shadow-2xl bg-stone-100">
-                <img src="https://images.unsplash.com/photo-1493106819501-66d381c466f1?auto=format&fit=crop&q=80&w=1600" class="absolute inset-0 w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Produk Gerabah Premium">
-                <div class="absolute inset-0 hero-gradient"></div>
-                
-                <div class="absolute inset-0 flex flex-col justify-end p-10 md:p-24 text-white">
-                    <span class="text-[10px] font-bold tracking-[0.6em] uppercase mb-4 opacity-80">Warisan Budaya Sambirata</span>
-                    <h2 class="text-6xl md:text-9xl font-light serif leading-none mb-10">
-                        Sanubari <span class="italic font-normal">Tanah Liat</span>
-                    </h2>
-                    <div class="flex flex-col md:flex-row md:items-center gap-8">
-                        <button onclick="showPage('catalog')" class="bg-white text-black px-12 py-5 rounded-full text-[10px] font-bold tracking-[0.2em] uppercase hover:bg-orange-50 transition">Jelajahi Koleksi</button>
-                        <p class="text-sm md:text-base text-white/60 max-w-sm leading-relaxed border-l border-white/20 pl-8">
-                            Penghormatan terhadap keaslian material tanah liat Sambirata. Setiap karya adalah manifestasi ketenangan alam.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Koleksi Pilihan -->
-        <section class="max-w-7xl mx-auto mt-32 px-6 pb-24">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
-                <div class="max-w-xl">
-                    <h3 class="text-[10px] font-bold text-orange-900 tracking-[0.4em] uppercase mb-4">Pilihan Kurasi</h3>
-                    <h4 class="text-5xl serif italic leading-tight">Sentuhan Khas Prayogi</h4>
-                </div>
-            </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                <div class="group cursor-pointer" onclick="showPage('catalog')">
-                    <div class="aspect-[3/4] overflow-hidden rounded-[32px] mb-8 bg-stone-50">
-                        <img src="https://images.unsplash.com/photo-1578749553858-1d1d995c22ad?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Kendi Tanah Liat Tekstur">
-                    </div>
-                    <div class="flex justify-between items-end">
-                        <div>
-                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-2">Seri Sambirata</p>
-                            <h5 class="text-xl serif font-medium">Kendi Tradisional</h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="group cursor-pointer mt-0 md:mt-12" onclick="showPage('catalog')">
-                    <div class="aspect-[3/4] overflow-hidden rounded-[32px] mb-8 bg-stone-50">
-                        <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Mangkuk Makan Alami">
-                    </div>
-                    <div class="flex justify-between items-end">
-                        <div>
-                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-2">Peralatan Makan</p>
-                            <h5 class="text-xl serif font-medium">Mangkuk Saji</h5>
-                        </div>
-                    </div>
-                </div>
-                <div class="group cursor-pointer" onclick="showPage('catalog')">
-                    <div class="aspect-[3/4] overflow-hidden rounded-[32px] mb-8 bg-stone-50">
-                        <img src="https://images.unsplash.com/photo-1525498128493-380d1990a112?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Vas Tanah Liat Minimalis">
-                    </div>
-                    <div class="flex justify-between items-end">
-                        <div>
-                            <p class="text-[9px] font-bold text-gray-400 uppercase tracking-widest mb-2">Elemen Dekorasi</p>
-                            <h5 class="text-xl serif font-medium">Vas Antik</h5>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Halaman: KATALOG -->
-    <main id="catalog-page" class="page mt-28 md:mt-40 max-w-7xl mx-auto px-6 mb-24">
-        <div class="text-center mb-24">
-            <h3 class="text-xs font-bold text-orange-900 tracking-[0.5em] uppercase mb-6">Etalase Sambirata</h3>
-            <h4 class="text-6xl md:text-8xl serif italic font-light">Katalog Studio</h4>
-        </div>
-        <div id="catalog-grid" class="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-16">
-            <div class="group cursor-pointer">
-                <div class="aspect-square overflow-hidden rounded-3xl mb-6 bg-stone-50">
-                    <img src="https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Set Poci Teh Tanah Liat">
-                </div>
-                <h5 class="text-xs font-bold uppercase tracking-widest mb-1">Set Poci</h5>
-            </div>
-            <div class="group cursor-pointer">
-                <div class="aspect-square overflow-hidden rounded-3xl mb-6 bg-stone-50">
-                    <img src="https://images.unsplash.com/photo-1563242694-811634720e8b?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Piring Makan Artisan">
-                </div>
-                <h5 class="text-xs font-bold uppercase tracking-widest mb-1">Piring Makan</h5>
-            </div>
-            <div class="group cursor-pointer">
-                <div class="aspect-square overflow-hidden rounded-3xl mb-6 bg-stone-50">
-                    <img src="https://images.unsplash.com/photo-1520408222757-6f9f95d87d5d?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Guci Tanah Liat">
-                </div>
-                <h5 class="text-xs font-bold uppercase tracking-widest mb-1">Pasu Hias</h5>
-            </div>
-            <div class="group cursor-pointer">
-                <div class="aspect-square overflow-hidden rounded-3xl mb-6 bg-stone-50">
-                    <img src="https://images.unsplash.com/photo-1544476072-be721345465e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover img-zoom transition-transform duration-1000" alt="Celengan Keramik">
-                </div>
-                <h5 class="text-xs font-bold uppercase tracking-widest mb-1">Celengan</h5>
-            </div>
-        </div>
-    </main>
-
-    <!-- Halaman: CERITA -->
-    <main id="story-page" class="page mt-28 md:mt-40 max-w-7xl mx-auto px-6 mb-32">
-        <div class="grid md:grid-cols-2 gap-24 items-center">
-            <div class="relative">
-                <div class="aspect-[4/5] overflow-hidden rounded-[48px] shadow-3xl bg-stone-50">
-                    <img src="https://images.unsplash.com/photo-1463100099107-aa0980c362e6?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover transition-transform duration-1000" alt="Proses Pembuatan Tanah Liat">
-                </div>
-            </div>
-            <div class="space-y-10">
-                <h3 class="text-xs font-bold text-orange-900 tracking-[0.5em] uppercase">Filosofi</h3>
-                <h4 class="text-6xl md:text-7xl serif italic leading-tight">Napas Tanah Sambirata.</h4>
-                <p class="text-lg text-gray-500 leading-relaxed font-light">Lahir dari elemen bumi yang murni, setiap produk kami melewati proses pembakaran tradisional yang menjaga kekuatan dan keindahan alami material lempung lokal.</p>
-            </div>
-        </div>
-    </main>
-
-    <!-- Halaman: KONTAK -->
-    <main id="contact-page" class="page mt-28 md:mt-40 max-w-5xl mx-auto px-6 mb-24 text-center">
-        <h3 class="text-xs font-bold text-orange-900 tracking-[0.5em] uppercase mb-10">Hubungi Kami</h3>
-        <h4 class="text-5xl md:text-8xl serif italic mb-20 leading-tight">Miliki Keaslian Sambirata.</h4>
-        
-        <div class="grid md:grid-cols-2 gap-12 text-left">
-            <div class="p-10 artisan-card border border-gray-50">
-                <i class="fa-solid fa-location-dot text-2xl mb-8 text-orange-900"></i>
-                <h5 class="font-bold text-xs uppercase tracking-widest mb-2">Lokasi Studio</h5>
-                <p class="text-lg font-light">Desa Sambirata, Kec. Cilongok, Kab. Purbalingga</p>
-            </div>
-            <div class="p-10 artisan-card border border-gray-50">
-                <i class="fa-brands fa-whatsapp text-2xl mb-8 text-green-600"></i>
-                <h5 class="font-bold text-xs uppercase tracking-widest mb-2">WhatsApp Kami</h5>
-                <p class="text-lg font-light">+62 812-7722-1984</p>
-            </div>
-        </div>
-    </main>
-
-    <nav class="bottom-nav fixed bottom-0 left-0 right-0 h-20 flex items-center justify-around px-4 z-[110] md:hidden">
-        <button onclick="showPage('home')" class="nav-btn flex flex-col items-center text-orange-900" data-page="home">
-            <i class="fa-solid fa-house text-lg mb-1"></i>
-            <span class="text-[8px] font-bold uppercase tracking-widest">Beranda</span>
+      <div class="header__actions">
+        <button class="icon-btn" id="search-open" type="button" aria-label="Cari produk" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#i-search"/></svg>
         </button>
-        <button onclick="showPage('catalog')" class="nav-btn flex flex-col items-center text-gray-300" data-page="catalog">
-            <i class="fa-solid fa-shapes text-lg mb-1"></i>
-            <span class="text-[8px] font-bold uppercase tracking-widest">Katalog</span>
+        <button class="icon-btn" id="order-open" type="button" aria-label="Daftar pesanan, kosong" aria-haspopup="dialog">
+          <svg aria-hidden="true"><use href="#i-bag"/></svg>
+          <span class="icon-btn__count" id="order-count" hidden>0</span>
         </button>
-        <button onclick="showPage('story')" class="nav-btn flex flex-col items-center text-gray-300" data-page="story">
-            <i class="fa-solid fa-bookmark text-lg mb-1"></i>
-            <span class="text-[8px] font-bold uppercase tracking-widest">Cerita</span>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
-        <button onclick="showPage('contact')" class="nav-btn flex flex-col items-center text-gray-300" data-page="contact">
-            <i class="fa-solid fa-paper-plane text-lg mb-1"></i>
-            <span class="text-[8px] font-bold uppercase tracking-widest">Kontak</span>
-        </button>
-    </nav>
+      </div>
+    </div>
+  </header>
 
-    <footer class="hidden md:block py-32 border-t border-gray-50 mt-32">
-        <div class="max-w-7xl mx-auto px-6 flex flex-col items-center">
-            <div class="flex items-center space-x-4 mb-12 grayscale opacity-50">
-                <div class="w-8 h-8 bg-black rounded-full"></div>
-                <h2 class="font-bold text-xl tracking-tighter serif italic">PRAYOGI STUDIO.</h2>
-            </div>
-            <p class="text-[10px] font-bold text-gray-300 uppercase tracking-[0.5em]">&copy; 2024 Wanogara Kulon, Purbalingga | Hak Cipta Dilindungi.</p>
+  <p class="sr-only" id="route-status" role="status" aria-live="polite"></p>
+
+  <main id="view" tabindex="-1"></main>
+
+  <footer class="footer">
+    <div class="shell">
+      <div class="footer__grid">
+        <div>
+          <p class="footer__wordmark">Gerabah Prayogi</p>
+          <p class="muted" style="font-size:0.88rem;max-width:32ch">
+            Studio gerabah di Wanogara Kulon, Purbalingga. Kendi, poci, mangkuk,
+            dan vas dari lempung lokal.
+          </p>
         </div>
-    </footer>
+        <div class="footer__col">
+          <h3>Koleksi</h3>
+          <ul>
+            <li><a href="#/koleksi?kategori=wadah-air">Wadah air</a></li>
+            <li><a href="#/koleksi?kategori=meja-makan">Meja makan</a></li>
+            <li><a href="#/koleksi?kategori=vas-tanaman">Vas &amp; tanaman</a></li>
+            <li><a href="#/koleksi?kategori=dapur">Dapur &amp; dekorasi</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>Studio</h3>
+          <ul>
+            <li><a href="#/cerita">Cerita &amp; proses</a></li>
+            <li><a href="#/kunjungi">Alamat &amp; jam buka</a></li>
+            <li><a href="#/pesanan">Daftar pesanan</a></li>
+            <li><a href="https://wa.me/6281277221984" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__base">
+        <p>&copy; 2026 Gerabah Prayogi · Wanogara Kulon, Purbalingga</p>
+        <p>Ilustrasi produk digambar sendiri, bukan foto.</p>
+      </div>
+    </div>
+  </footer>
 
-    <script>
-        function showPage(pageId) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            const targetPage = document.getElementById(pageId + '-page');
-            if (targetPage) targetPage.classList.add('active');
-            
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.toggle('text-orange-900', btn.dataset.page === pageId);
-                btn.classList.toggle('text-gray-300', btn.dataset.page !== pageId);
-            });
+  <!-- order drawer -->
+  <div class="scrim" id="scrim" data-open="false"></div>
 
-            document.querySelectorAll('.nav-link-desktop').forEach(link => {
-                link.classList.toggle('active', link.dataset.page === pageId);
-            });
+  <aside class="drawer" id="order-drawer" role="dialog" aria-modal="true" aria-labelledby="order-title" data-open="false" inert>
+    <div class="drawer__head">
+      <h2 class="drawer__title" id="order-title">Daftar pesanan</h2>
+      <button class="icon-btn" id="order-close" type="button" aria-label="Tutup daftar pesanan">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body" id="order-body"></div>
+    <div class="drawer__foot" id="order-foot"></div>
+  </aside>
 
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+  <!-- search dialog -->
+  <div class="dialog" id="search" role="dialog" aria-modal="true" aria-label="Cari produk" data-open="false" inert>
+    <div class="search__field">
+      <svg aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr-only" for="search-input">Cari produk</label>
+      <input id="search-input" type="search" placeholder="Cari kendi, mangkuk, vas…" autocomplete="off">
+      <kbd>Esc</kbd>
+      <button class="icon-btn" id="search-close" type="button" aria-label="Tutup pencarian">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="search__results" id="search-results"></div>
+  </div>
 
-        window.onload = () => {
-            showPage('home');
-        };
-    </script>
+  <!-- mobile menu -->
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Menu seluler" data-open="false" inert>
+    <div class="mobile-menu__bar">
+      <span class="mobile-menu__brand">Gerabah Prayogi</span>
+      <button class="icon-btn" id="menu-close" type="button" aria-label="Tutup menu">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <a href="#/" data-nav="home">Beranda</a>
+    <a href="#/koleksi" data-nav="koleksi">Koleksi</a>
+    <a href="#/cerita" data-nav="cerita">Cerita</a>
+    <a href="#/kunjungi" data-nav="kunjungi">Kunjungi</a>
+    <div class="mobile-menu__foot">
+      <p>Wanogara Kulon, Kec. Rembang, Purbalingga</p>
+      <a href="https://wa.me/6281277221984" target="_blank" rel="noopener">+62 812 7722 1984</a>
+    </div>
+  </nav>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <noscript>
+    <div class="shell" style="padding:24px 0 48px">
+      <p style="font-weight:600">Situs ini butuh JavaScript untuk menampilkan koleksi.</p>
+      <p style="margin-top:8px">
+        Anda tetap bisa memesan lewat WhatsApp di
+        <a href="https://wa.me/6281277221984" style="text-decoration:underline">+62 812 7722 1984</a>,
+        atau datang ke studio di Desa Wanogara Kulon, Kec. Rembang, Purbalingga.
+      </p>
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/vessels.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>

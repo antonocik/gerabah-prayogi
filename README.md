@@ -70,19 +70,27 @@ sebagai foto.
 Setiap bentuk punya satu definisi `profile` (jari-jari terhadap tinggi). Dari
 situ renderer:
 
-- menyampel profil dengan interpolasi Catmull-Rom, plus sedikit goyangan halus
-  supaya dindingnya tidak terlihat seperti hasil mesin;
-- membagi badan jadi 30 pita. Tiap pita punya normal sendiri dari jari-jari dan
-  kemiringan lokal, lalu diwarnai dengan Lambert + specular satin. Karena itu
-  highlight ikut berbelok mengikuti bentuk — leher kendi dan perut guci
-  mendapat jatuh cahaya yang berbeda, seperti benda asli;
-- menambahkan tekstur pasir lewat `feTurbulence`, bayangan kontak yang condong
-  ke kanan (cahaya dari kiri atas), pantulan hangat dari permukaan, dan
-  gradasi dasar supaya benda terasa duduk di meja.
+- menyampel profil dengan interpolasi Catmull-Rom, plus goyangan halus supaya
+  dindingnya tidak terlihat seperti hasil mesin;
+- membagi badan jadi 36 pita. Tiap pita mengambil normal dari jari-jari dan
+  kemiringan lokal (selisih tengah, supaya warnanya tidak melompat di lekuk
+  leher), lalu diwarnai Lambert + specular satin. Highlight ikut berbelok
+  mengikuti bentuk;
+- menangani bagian tempelan secara terpisah. Pegangan digambar sebagai tabung
+  tiga lapis (bayangan, badan, kilau), cerat sebagai kerucut dengan lubang dan
+  bayangan kontak di pangkalnya, tutup sebagai cakram dengan tebal bibir dan
+  knob. Semuanya memakai `midtone(tone)` — campuran `deep` dan `light` yang
+  sama dengan badan — supaya tidak terlihat lebih jenuh dari badannya;
+- menambahkan dua tekstur: butir pasir halus dan alur putaran (turbulence
+  memanjang horizontal), plus pantulan hangat dari meja, gelap di kaki, dan
+  bayangan kontak yang condong ke kanan mengikuti cahaya dari kiri atas.
 
-Hasilnya beberapa KB per produk, tajam di layar retina, dan tetap konsisten saat
-katalog bertambah. Biayanya: 12 produk ≈ 340 KB DOM dan ~130 ms per render di
-mesin ini.
+Bingkai tiap SVG dipotong ke gambar yang benar-benar tergambar (`getBBox`,
+di-cache per bentuk), jadi piring yang pendek tidak mengambang di kotak
+potret dan kendi mengisi kartunya.
+
+Biayanya: 12 produk ≈ 425 KB DOM, 5.914 node, dan ~113 ms untuk dibangun di
+mesin ini. Angka itu diukur, bukan perkiraan.
 
 Ini render, bukan foto. Kalau nanti tersedia foto asli, ganti blok
 `data-vessel` pada kartu dan `detail__art` pada halaman produk dengan elemen

@@ -353,7 +353,12 @@ p { text-wrap: pretty; }
 .badge--clay { background: var(--clay); color: #fff8f2; }
 .badge--outline { background: transparent; color: var(--ink); border: 1px solid var(--line-strong); }
 
-.vessel { width: 100%; height: 100%; }
+/* Frames are cropped per shape, so the illustration has its own aspect ratio.
+   Give the mount point a definite box wherever the parent has one, otherwise the
+   drawing would size its container and overflow the card. */
+[data-vessel] { display: block; width: 100%; height: 100%; }
+
+.vessel { width: 100%; height: 100%; display: block; }
 
 /* 6. Header ---------------------------------------------------------------- */
 .header {
@@ -583,7 +588,7 @@ p { text-wrap: pretty; }
 }
 
 .hero__art > .vessel-slot .vessel {
-  width: auto;
+  width: 100%;
   height: 100%;
 }
 

@@ -125,11 +125,22 @@
   }
 
   /* ----------------------------------------------------------- templates -- */
+  /* Product art is a photograph when the catalogue entry has one. Entries
+     without a photo fall back to the drawn vessel so a new product still shows
+     something before its picture is shot. */
+  function shot(p, cls, attrs, alt) {
+    if (p.photo) {
+      const label = alt === undefined ? p.name : alt;
+      return `<img class="shot ${cls || ''}" src="${p.photo}" alt="${label}" width="800" height="1000" ${attrs || ''}>`;
+    }
+    return `<div class="${cls || ''}" data-vessel="${p.shape}" data-tone="${p.tone}"></div>`;
+  }
+
   function card(p) {
     return `<article class="card">
       <div class="card__media">
         <a class="card__media-link" href="#/produk/${p.slug}" tabindex="-1" aria-hidden="true">
-          <div data-vessel="${p.shape}" data-tone="${p.tone}"></div>
+          ${shot(p, '', 'loading="lazy" decoding="async"')}
         </a>
         ${p.badge ? `<span class="card__badge badge ${p.badge === 'Baru' ? 'badge--clay' : ''}">${p.badge}</span>` : ''}
         <button class="card__add" data-add="${p.slug}" aria-label="Tambahkan ${p.name} ke daftar pesanan">
@@ -176,12 +187,10 @@
             </ul>
           </div>
           <div>
-            <div class="hero__art" role="img" aria-label="Ilustrasi guci air, kendi, dan mangkuk saji">
-              <div class="vessel-slot" data-vessel="guci" data-tone="dark"></div>
-              <div class="vessel-slot" data-vessel="kendi" data-tone="clay"></div>
-              <div class="vessel-slot" data-vessel="mangkuk" data-tone="buff"></div>
+            <div class="hero__art" role="img" aria-label="Guci, kendi, dan vas buatan Gerabah Prayogi">
+              <img class="hero__photo" src="assets/img/hero.jpg" alt="" width="800" height="1000" fetchpriority="high" decoding="async">
             </div>
-            <p class="hero__caption"><span>Guci air, kendi, mangkuk saji</span><span>Ilustrasi katalog</span></p>
+            <p class="hero__caption"><span>Guci, kendi, dan vas</span><span>Foto studio</span></p>
           </div>
         </div>
       </div>
@@ -371,7 +380,7 @@
 
         <div class="detail">
           <div class="detail__art">
-            <div data-vessel="${p.shape}" data-tone="${p.tone}"></div>
+            ${shot(p, '', 'loading="eager" decoding="async"', '')}
           </div>
           <div>
             <p class="kicker">${catLabel(p.category)}</p>
@@ -447,8 +456,8 @@
             </p>
           </div>
           <div data-reveal>
-            <div class="detail__art" style="aspect-ratio:4/5;position:static">
-              <div data-vessel="kendi" data-tone="clay"></div>
+            <div class="detail__art" style="position:static">
+              <img class="shot" src="${S.photo}" alt="Rak berisi gerabah di studio Wanogara Kulon" width="800" height="1000" loading="lazy" decoding="async">
             </div>
             <dl class="facts">
               <div><dt>Bahan</dt><dd>Lempung lokal</dd></div>
@@ -655,7 +664,7 @@
   function orderRow(line) {
     const p = bySlug.get(line.slug);
     return `<div class="order-item" data-line="${p.slug}">
-      <div class="order-item__thumb"><div data-vessel="${p.shape}" data-tone="${p.tone}"></div></div>
+      <div class="order-item__thumb">${shot(p, '', 'loading="lazy" decoding="async"', '')}</div>
       <div>
         <p class="order-item__name"><a href="#/produk/${p.slug}">${p.name}</a></p>
         <p class="order-item__meta">${money(p.price)} × ${line.qty}</p>
@@ -1049,7 +1058,7 @@
     host.innerHTML = results
       .map(
         (p, i) => `<a class="search__item" href="#/produk/${p.slug}" data-index="${i}" data-active="${i === 0}">
-          <span class="search__thumb"><span data-vessel="${p.shape}" data-tone="${p.tone}" style="display:block;width:100%;height:100%"></span></span>
+          <span class="search__thumb">${shot(p, '', 'loading="lazy" decoding="async"', '')}</span>
           <span>
             <span class="search__name">${p.name}</span><br>
             <span class="search__cat">${catLabel(p.category)} · ${p.size}</span>

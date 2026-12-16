@@ -22,6 +22,7 @@ window.GERABAH = (function () {
     coords: { lat: -7.3342443, lng: 109.4851912 },
     mapUrl: 'https://www.google.com/maps/search/?api=1&query=-7.3342443,109.4851912',
     mapEmbed: 'https://maps.google.com/maps?q=-7.3342443,109.4851912&z=17&hl=id&output=embed',
+    photo: 'assets/img/studio.jpg',
   };
 
   const categories = [
@@ -34,6 +35,7 @@ window.GERABAH = (function () {
   const products = [
     {
       slug: 'kendi-tradisional',
+      photo: 'assets/img/products/kendi-tradisional.jpg',
       name: 'Kendi Tradisional',
       category: 'wadah-air',
       price: 145000,
@@ -52,6 +54,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'poci-teh',
+      photo: 'assets/img/products/poci-teh.jpg',
       name: 'Poci Teh',
       category: 'wadah-air',
       price: 165000,
@@ -70,6 +73,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'teko-air',
+      photo: 'assets/img/products/teko-air.jpg',
       name: 'Teko Air',
       category: 'wadah-air',
       price: 185000,
@@ -88,6 +92,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'guci-air',
+      photo: 'assets/img/products/guci-air.jpg',
       name: 'Guci Air',
       category: 'wadah-air',
       price: 420000,
@@ -106,6 +111,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'mangkuk-saji',
+      photo: 'assets/img/products/mangkuk-saji.jpg',
       name: 'Mangkuk Saji',
       category: 'meja-makan',
       price: 85000,
@@ -124,6 +130,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'piring-makan',
+      photo: 'assets/img/products/piring-makan.jpg',
       name: 'Piring Makan',
       category: 'meja-makan',
       price: 95000,
@@ -142,6 +149,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'cangkir-kopi',
+      photo: 'assets/img/products/cangkir-kopi.jpg',
       name: 'Cangkir Kopi',
       category: 'meja-makan',
       price: 65000,
@@ -160,6 +168,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'kuali-tanah',
+      photo: 'assets/img/products/kuali-tanah.jpg',
       name: 'Kuali Tanah',
       category: 'meja-makan',
       price: 135000,
@@ -178,6 +187,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'vas-botol',
+      photo: 'assets/img/products/vas-botol.jpg',
       name: 'Vas Botol',
       category: 'vas-tanaman',
       price: 155000,
@@ -196,6 +206,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'pasu-tanaman',
+      photo: 'assets/img/products/pasu-tanaman.jpg',
       name: 'Pasu Tanaman',
       category: 'vas-tanaman',
       price: 210000,
@@ -214,6 +225,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'celengan',
+      photo: 'assets/img/products/celengan.jpg',
       name: 'Celengan',
       category: 'dapur',
       price: 75000,
@@ -232,6 +244,7 @@ window.GERABAH = (function () {
     },
     {
       slug: 'cobek-ulekan',
+      photo: 'assets/img/products/cobek-ulekan.jpg',
       name: 'Cobek & Ulekan',
       category: 'dapur',
       price: 120000,

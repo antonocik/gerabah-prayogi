@@ -2,8 +2,8 @@
 
 Situs statis untuk **Gerabah Prayogi**, studio gerabah di Desa Wanogara Kulon,
 Kec. Rembang, Purbalingga. Satu halaman aplikasi tanpa build step dan tanpa
-dependensi eksternal — CSS dan JavaScript ditulis tangan, ilustrasi produk
-digambar sebagai SVG.
+dependensi eksternal — CSS dan JavaScript ditulis tangan, foto produk disimpan
+sebagai berkas gambar biasa.
 
 ## Menjalankan
 
@@ -21,7 +21,9 @@ Buka <http://localhost:8000>. Semua rute memakai hash (`#/koleksi`), jadi
 index.html            kerangka halaman, metadata SEO, sprite ikon SVG
 assets/css/styles.css sistem desain: token warna, tipografi, komponen, responsif
 assets/js/data.js     katalog produk
-assets/js/vessels.js  renderer SVG parametrik untuk bentuk gerabah
+assets/img/products/  foto produk, satu berkas per slug
+assets/img/studio.jpg foto proses di halaman Cerita
+assets/js/vessels.js  renderer SVG cadangan untuk produk tanpa foto
 assets/js/app.js      router, katalog, pencarian, daftar pesanan, checkout WhatsApp
 ```
 
@@ -60,12 +62,31 @@ Menambah entri baru langsung menambah kartu di katalog, halaman detail, hasil
 pencarian, dan daftar produk sekategori — tidak ada tempat lain yang perlu
 disunting.
 
-## Ilustrasi produk
+## Foto produk
 
-Foto stok untuk gerabah Purbalingga tidak ada yang cocok, dan gambar dari
-Unsplash pada versi sebelumnya banyak yang mati atau salah subjek. Karena itu
-setiap produk dirender dari kode di `assets/js/vessels.js`, bukan ditempel
-sebagai foto.
+Setiap kartu katalog, halaman detail, daftar pesanan, dan hasil pencarian
+memakai foto dari `assets/img/products/<slug>.jpg` — satu berkas per produk,
+800 × 1000 px (4:5). Jalurnya tercatat di `photo` pada tiap entri
+`assets/js/data.js`:
+
+```js
+{
+  slug: 'kendi-tradisional',
+  photo: 'assets/img/products/kendi-tradisional.jpg',
+  ...
+}
+```
+
+Foto yang ada di repo ini adalah contoh hasil generate, bukan stok studio yang
+sebenarnya. Untuk memakai foto asli, timpa berkasnya dengan nama yang sama
+(atau ubah nilai `photo`) — tata letak tidak perlu disentuh. Foto hero di
+beranda memakai `assets/img/products/hero.jpg`, dan foto proses di halaman
+Cerita memakai `assets/img/studio.jpg` (`studio.photo`).
+
+Entri yang tidak punya `photo` otomatis kembali memakai renderer SVG di
+`assets/js/vessels.js`, jadi produk baru tetap tampil sebelum sempat difoto.
+
+### Renderer cadangan
 
 Setiap bentuk punya satu definisi `profile` (jari-jari terhadap tinggi). Dari
 situ renderer:
@@ -87,14 +108,10 @@ situ renderer:
 
 Bingkai tiap SVG dipotong ke gambar yang benar-benar tergambar (`getBBox`,
 di-cache per bentuk), jadi piring yang pendek tidak mengambang di kotak
-potret dan kendi mengisi kartunya.
-
-Biayanya: 12 produk ≈ 425 KB DOM, 5.914 node, dan ~113 ms untuk dibangun di
-mesin ini. Angka itu diukur, bukan perkiraan.
-
-Ini render, bukan foto. Kalau nanti tersedia foto asli, ganti blok
-`data-vessel` pada kartu dan `detail__art` pada halaman produk dengan elemen
-`<img>`; sisa tata letaknya tidak perlu diubah.
+potret dan kendi mengisi kartunya. Kalau seluruh katalog memakai jalur ini,
+biayanya 12 produk ≈ 425 KB DOM, 5.914 node, dan ~113 ms untuk dibangun di
+mesin ini. Angka itu diukur, bukan perkiraan — salah satu alasan foto menjadi
+jalur utama.
 
 ## Alur pesanan
 

@@ -80,7 +80,7 @@ memakai foto dari `assets/img/products/<slug>.jpg` — satu berkas per produk,
 Foto yang ada di repo ini adalah contoh hasil generate, bukan stok studio yang
 sebenarnya. Untuk memakai foto asli, timpa berkasnya dengan nama yang sama
 (atau ubah nilai `photo`) — tata letak tidak perlu disentuh. Foto hero di
-beranda memakai `assets/img/products/hero.jpg`, dan foto proses di halaman
+beranda memakai `assets/img/hero.jpg`, dan foto proses di halaman
 Cerita memakai `assets/img/studio.jpg` (`studio.photo`).
 
 Entri yang tidak punya `photo` otomatis kembali memakai renderer SVG di
@@ -109,9 +109,9 @@ situ renderer:
 Bingkai tiap SVG dipotong ke gambar yang benar-benar tergambar (`getBBox`,
 di-cache per bentuk), jadi piring yang pendek tidak mengambang di kotak
 potret dan kendi mengisi kartunya. Kalau seluruh katalog memakai jalur ini,
-biayanya 12 produk ≈ 425 KB DOM, 5.914 node, dan ~113 ms untuk dibangun di
-mesin ini. Angka itu diukur, bukan perkiraan — salah satu alasan foto menjadi
-jalur utama.
+biayanya sekitar 35 KB DOM dan 500 node per produk — pada katalog 12 produk
+terukur 425 KB, 5.914 node, dan ~113 ms untuk dibangun di mesin ini. Angka itu
+diukur, bukan perkiraan — salah satu alasan foto menjadi jalur utama.
 
 ## Alur pesanan
 
